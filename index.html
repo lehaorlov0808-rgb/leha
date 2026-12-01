@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Кофейня Le&Di — свежая обжарка и домашние десерты</title>
+<style>
+  :root {
+    --coffee-dark: #3b2a1a;
+    --coffee: #6f4e37;
+    --coffee-light: #b07d4f;
+    --cream: #f7f1e8;
+    --accent: #c98f4e;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: var(--coffee-dark); background: var(--cream); line-height: 1.6; }
+
+  /* ---------- Шапка и навигация ---------- */
+  header { background: var(--coffee-dark); color: #fff; position: sticky; top: 0; z-index: 10; }
+  .nav-wrap { max-width: 1100px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; }
+  .logo { display: flex; align-items: center; gap: 10px; font-size: 1.4rem; font-weight: bold; letter-spacing: 1px; }
+  .burger { display: none; background: none; border: none; color: #fff; font-size: 1.6rem; cursor: pointer; }
+  nav ul { list-style: none; display: flex; gap: 26px; }
+  nav a { color: #fff; text-decoration: none; padding: 6px 2px; border-bottom: 2px solid transparent; transition: border-color .3s; }
+  nav a:hover { border-bottom-color: var(--accent); }
+
+  /* ---------- Главный блок ---------- */
+  .hero { text-align: center; padding: 90px 20px 70px; background: linear-gradient(160deg, var(--coffee) 0%, var(--coffee-dark) 100%); color: #fff; }
+  .hero h1 { font-size: 2.6rem; margin-bottom: 14px; }
+  .hero p { max-width: 640px; margin: 0 auto 28px; font-size: 1.1rem; }
+  .btn { display: inline-block; background: var(--accent); color: var(--coffee-dark); padding: 12px 34px; border-radius: 30px; text-decoration: none; font-weight: bold; transition: transform .2s; }
+  .btn:hover { transform: translateY(-2px); }
+
+  /* ---------- Разделы ---------- */
+  section { max-width: 1100px; margin: 0 auto; padding: 60px 20px; }
+  section h2 { font-size: 1.9rem; margin-bottom: 22px; color: var(--coffee); }
+  section h2::after { content: ""; display: block; width: 60px; height: 3px; background: var(--accent); margin-top: 8px; border-radius: 2px; }
+  .about-flex { display: flex; gap: 36px; align-items: flex-start; flex-wrap: wrap; }
+  .about-flex img { max-width: 420px; width: 100%; border-radius: 12px; box-shadow: 0 8px 24px rgba(59,42,26,.18); }
+  .about-text { flex: 1 1 320px; }
+  .info-line { margin-top: 14px; font-weight: bold; }
+
+  /* ---------- Меню ---------- */
+  .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .menu-item { background: #fff; border-radius: 10px; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 3px 10px rgba(59,42,26,.08); }
+  .menu-item .price { font-weight: bold; color: var(--coffee); white-space: nowrap; margin-left: 12px; }
+
+  /* ---------- Галерея ---------- */
+  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .gallery img { width: 100%; height: 240px; object-fit: cover; border-radius: 10px; box-shadow: 0 5px 16px rgba(59,42,26,.15); }
+
+  /* ---------- Форма ---------- */
+  form { background: #fff; border-radius: 12px; padding: 28px; max-width: 520px; box-shadow: 0 5px 18px rgba(59,42,26,.1); }
+  label { display: block; margin: 14px 0 6px; font-weight: bold; font-size: .95rem; }
+  input, textarea { width: 100%; padding: 11px 14px; border: 1px solid #d8cabb; border-radius: 8px; font: inherit; background: #fdfaf6; }
+  input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: transparent; }
+  .error { color: #c0392b; font-size: .88rem; min-height: 20px; margin-top: 4px; }
+  form button { margin-top: 18px; border: none; cursor: pointer; font: inherit; }
+  .success { color: #2e7d32; font-weight: bold; margin-top: 10px; }
+
+  /* ---------- Футер ---------- */
+  footer { background: var(--coffee-dark); color: #e9ddcf; padding: 34px 20px; text-align: center; margin-top: 40px; }
+  footer a { color: var(--accent); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  .socials { margin: 16px 0; display: flex; justify-content: center; gap: 22px; }
+  .socials a svg { width: 34px; height: 34px; fill: #e9ddcf; transition: fill .3s; }
+  .socials a:hover svg { fill: var(--accent); }
+  .copy { font-size: .9rem; opacity: .8; }
+
+  /* ---------- Адаптивность ---------- */
+  @media (max-width: 720px) {
+    .gallery { grid-template-columns: repeat(2, 1fr); }
+    .hero h1 { font-size: 2rem; }
+    .burger { display: block; }
+    nav { display: none; width: 100%; }
+    nav.open { display: block; }
+    nav ul { flex-direction: column; gap: 8px; padding: 12px 20px 20px; }
+  }
+  @media (max-width: 420px) {
+    .gallery { grid-template-columns: 1fr; }
+    .hero { padding: 60px 16px 50px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <div class="logo">
+      <svg width="30" height="30" viewBox="0 0 32 32" role="img" aria-label="Логотип Le&Di">
+        <path d="M6 12h16v8a7 7 0 0 1-7 7h-2a7 7 0 0 1-7-7v-8z" fill="#c98f4e"/>
+        <path d="M22 13h3a3 3 0 0 1 0 6h-3v-2h3a1 1 0 0 0 0-2h-3v-2z" fill="#c98f4e"/>
+        <path d="M10 6c0-2 2-2 2-4M15 6c0-2 2-2 2-4" stroke="#c98f4e" stroke-width="2" stroke-linecap="round" fill="none"/>
+      </svg>
+      Le&amp;Di
+    </div>
+    <button class="burger" id="burger" aria-label="Открыть меню">&#9776;</button>
+    <nav id="nav">
+      <ul>
+        <li><a href="#home">Главная</a></li>
+        <li><a href="#about">О нас</a></li>
+        <li><a href="#menu">Меню</a></li>
+        <li><a href="#gallery">Галерея</a></li>
+        <li><a href="#contacts">Контакты</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero" id="home">
+    <h1>Кофейня Le&Di</h1>
+    <p>Маленькая кофейня с большим сердцем: свежая обжарка, домашние десерты
+       и утро, которое хочется растянуть на весь день. Заходите на чашечку —
+       а лучше на две.</p>
+    <a class="btn" href="#menu">Посмотреть меню</a>
+  </div>
+
+  <section id="about">
+    <h2>О нас</h2>
+    <div class="about-flex">
+      <img src="https://placehold.co/600x450/b07d4f/ffffff?text=Оригинальное+фото" alt="Интерьер кофейни Le&Di — оригинальная фотография">
+      <div class="about-text">
+        <p>Le&Di — это кофейня, в которой <strong>каждый гость становится постоянным</strong>.
+        Мы варим кофе на зерне местной обжарки, печём круассаны по утрам
+        и помним, как вас зовут.</p>
+        <p>Название расшифровывается просто: Le — «лёгкость», Di — «диалог».
+        Лёгкость в чашке, диалог за столиком. Мы открылись в 2026 году и уже
+        успели полюбиться соседям по району — студентам, фрилансерам и всем,
+        кто ценит честный капучино без спешки.</p>
+        <p class="info-line">Режим работы: ежедневно с 08:00 до 22:00.</p>
+        <p class="info-line">Адрес: г. Санкт-Петербург, ул. Примерная, д. 1 <em>(уточните адрес)</em>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu">
+    <h2>Меню</h2>
+    <div class="menu-grid">
+      <div class="menu-item"><span>Эспрессо</span><span class="price">150 ₽</span></div>
+      <div class="menu-item"><span>Капучино</span><span class="price">230 ₽</span></div>
+      <div class="menu-item"><span>Латте на овсяном молоке</span><span class="price">270 ₽</span></div>
+      <div class="menu-item"><span>Раф «Солёная карамель»</span><span class="price">290 ₽</span></div>
+      <div class="menu-item"><span>Круассан классический</span><span class="price">180 ₽</span></div>
+      <div class="menu-item"><span>Чизкейк домашний</span><span class="price">320 ₽</span></div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <h2>Галерея</h2>
+    <div class="gallery">
+      <img src="https://placehold.co/400x300/7a5230/ffffff?text=Фото+1" alt="Кофе в чашке — фото 1">
+      <img src="https://placehold.co/400x300/8d6748/ffffff?text=Фото+2" alt="Бариста за работой — фото 2">
+      <img src="https://placehold.co/400x300/a38363/ffffff?text=Фото+3" alt="Десерты — фото 3">
+      <img src="https://placehold.co/400x300/b07d4f/ffffff?text=Фото+4" alt="Интерьер — фото 4">
+    </div>
+  </section>
+
+  <section id="contacts">
+    <h2>Контакты</h2>
+    <p>Мы всегда рады гостям и отзывам. Пишите, звоните или просто
+       заходите на чашечку кофе.</p>
+    <p>📞 <a href="tel:+79991234567">+7 (999) 123-45-67</a> ·
+       ✉️ <a href="mailto:hello@ledi-coffee.ru">hello@ledi-coffee.ru</a> ·
+       📍 Санкт-Петербург, ул. Примерная, д. 1</p>
+    <p>Ждём вас ежедневно с 08:00 до 22:00.</p>
+
+    <form id="feedback" novalidate>
+      <label for="name">Имя</label>
+      <input type="text" id="name" name="name" required placeholder="Как вас зовут?">
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" required placeholder="you@example.ru">
+      <div class="error" id="emailError"></div>
+      <label for="message">Сообщение</label>
+      <textarea id="message" name="message" rows="4" required placeholder="Ваш вопрос или отзыв"></textarea>
+      <button type="submit" class="btn">Отправить</button>
+      <div class="success" id="formSuccess"></div>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <div class="socials">
+    <a href="https://vk.com/ledi_coffee" aria-label="Мы во ВКонтакте" title="ВКонтакте">
+      <svg viewBox="0 0 24 24"><path d="M13.1 17.9c-5.3 0-8.6-3.7-8.7-9.9h2.7c.1 4.5 2.1 6.5 3.7 6.9V8h2.6v4c1.6-.2 3.2-2 3.8-4h2.6c-.4 2.4-2.2 4.3-3.4 5 1.2.6 3.2 2.2 4 5.1h-2.9c-.6-2-2.2-3.5-4.1-3.7v3.5h-.3z"/></svg>
+    </a>
+    <a href="https://t.me/ledi_coffee" aria-label="Мы в Telegram" title="Telegram">
+      <svg viewBox="0 0 24 24"><path d="M21.9 4.4 18.9 19c-.2 1-.8 1.3-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.3-4.7L18.4 6c.4-.3-.1-.5-.6-.2L7.3 12.4l-4.5-1.4c-1-.3-1-1 .2-1.5l17.4-6.7c.8-.3 1.5.2 1.5 1.6z"/></svg>
+    </a>
+  </div>
+  <p><a href="tel:+79991234567">+7 (999) 123-45-67</a> · <a href="mailto:hello@ledi-coffee.ru">hello@ledi-coffee.ru</a></p>
+  <p class="copy">&copy; 2026 Кофейня Le&amp;Di. Все права защищены.</p>
+</footer>
+
+<script>
+  // Мобильное меню
+  const burger = document.getElementById('burger');
+  const nav = document.getElementById('nav');
+  burger.addEventListener('click', () => nav.classList.toggle('open'));
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+
+  // Валидация формы: проверка email на наличие @
+  const form = document.getElementById('feedback');
+  const emailInput = document.getElementById('email');
+  const emailError = document.getElementById('emailError');
+  const formSuccess = document.getElementById('formSuccess');
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    const email = emailInput.value.trim();
+    if (!email.includes('@') || email.indexOf('@') === 0 || email.indexOf('@') === email.length - 1) {
+      emailError.textContent = 'Введите корректный email — адрес должен содержать @';
+      emailInput.focus();
+      return;
+    }
+    emailError.textContent = '';
+    formSuccess.textContent = 'Спасибо! Сообщение отправлено.';
+    form.reset();
+  });
+
+  // Снимаем ошибку при исправлении
+  emailInput.addEventListener('input', () => { emailError.textContent = ''; });
+</script>
+</body>
+</html>
